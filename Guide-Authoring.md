@@ -1,0 +1,63 @@
+# Guide Authoring
+
+Start with [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings) for a minimal working article. To organize a larger guide, add a book, categories, and reusable fragments. Article and fragment bodies can use CDATA for Markdown and guide markup.
+
+| Def | Purpose and fields |
+| --- | --- |
+| `GuideBookDef` | `label`, `description`, `landingArticle`, `order`, `targetPackages`. Groups the documentation for a mod. |
+| `GuideCategoryDef` | `label`, `book`, `parent`, `order`. Organizes articles within a guide. |
+| `GuideArticleDef` | `label`, `summary`, `body`, `book`, `category`, `tags`, `targetPackages`. Defines a readable page. |
+| `GuideFragmentDef` | `body` and optional `parameters` with `name` and `defaultValue`. Reusable content for multiple articles. |
+| `GuideBindingDef` | `targetPackage`, `surface`, `control`, `article`, `anchor`, `kind`, `priority`, and an optional captured `selector`. Maps help gestures to articles. |
+| `GuideStyleDef` | `accent`, `muted`, `warning`, `spacing`. Named presentation settings. |
+| `GuideOverrideDef` | `target`, `body`, and optional `title`. Supplies a replacement for an existing article or fragment. |
+| `GuideHookDef` | Connects existing drawing methods to guide bindings. See [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks). |
+
+Use unique `defName` values. Articles can inherit the target packages of their book. Load the XML conditionally if RimGuide is optional. Use `requiredPackages` where content requires another active package.
+
+```xml
+<Defs>
+  <RimGuide.GuideBookDef>
+    <defName>Example_Book</defName><label>Example Mod</label>
+    <landingArticle>Example_Intro</landingArticle>
+    <targetPackages><li>example.mymod</li></targetPackages>
+  </RimGuide.GuideBookDef>
+  <RimGuide.GuideCategoryDef>
+    <defName>Example_Start</defName><label>Start here</label>
+    <book>Example_Book</book><order>0</order>
+  </RimGuide.GuideCategoryDef>
+  <RimGuide.GuideFragmentDef>
+    <defName>Example_SharedTip</defName>
+    <body><![CDATA[<Tip>Settings apply after you confirm your changes.</Tip>]]></body>
+  </RimGuide.GuideFragmentDef>
+  <RimGuide.GuideArticleDef>
+    <defName>Example_Intro</defName><label>Introduction</label>
+    <book>Example_Book</book><category>Example_Start</category>
+    <body><![CDATA[# Introduction
+
+<Include fragment="Example_SharedTip" />
+
+[Go to settings](guide:Example_Intro#settings)
+
+## Settings
+
+See the options in the settings window.
+]]></body>
+  </RimGuide.GuideArticleDef>
+</Defs>
+```
+
+## Article markup
+
+Use Markdown headings, lists, tables, links, emphasis, and code for ordinary prose. Use guide tags for features that need game data or a specialized layout.
+
+| Use case | Markup |
+| --- | --- |
+| Link to an article, heading, or book | `[Settings](guide:Example_Intro#settings)`, `[Home](book:Example_Book)` |
+| Reuse text | `<Include fragment="Example_SharedTip" />` |
+| Notes and warnings | `<Note>…</Note>`, `<Tip>…</Tip>`, `<Warning>…</Warning>` |
+| Context and conditions | See [Values and Conditions](https://github.com/NuanKi/RimGuide-Public/wiki/Values-and-Conditions). |
+| Dynamic item browser | See [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides). |
+| Textures, Def icons, and custom drawers | See [Assets](https://github.com/NuanKi/RimGuide-Public/wiki/Assets) and [Custom Cards](https://github.com/NuanKi/RimGuide-Public/wiki/Custom-Cards). |
+
+Preview the article and test its links, fallbacks, and dynamic pages with and without the target item selected.

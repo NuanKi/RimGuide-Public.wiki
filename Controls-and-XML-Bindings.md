@@ -59,6 +59,6 @@ Reset restores this mod's settings to their defaults.
 bool opened = GuideApi.Open("Example_ResetHelp", "what-changes");
 ```
 
-Use direct opening when a control is explicitly a help button. A return value of `true` does not guarantee that the anchor was reached. See the [control wrappers and signatures](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md#opening-guides-and-drawing-controls).
+Use direct opening when a control is explicitly a help button. A return value of `true` does not guarantee that the anchor was reached. See the [control wrappers and signatures](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference#opening-guides-and-drawing-controls).
 
-[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)

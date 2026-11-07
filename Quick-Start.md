@@ -87,4 +87,4 @@ If RimGuide is a **required** dependency of your mod, you can instead declare `n
 
 Use the matching [article and binding XML](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings).
 
-[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)

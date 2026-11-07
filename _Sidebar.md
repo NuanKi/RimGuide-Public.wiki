@@ -1,10 +1,17 @@
-**[RimGuide API Wiki](https://github.com/NuanKi/RimGuide-Public/wiki)**
+**[RimGuide Wiki](https://github.com/NuanKi/RimGuide-Public/wiki)**
 
 - [Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Quick-Start)
 - [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings)
+- [Guide Authoring](https://github.com/NuanKi/RimGuide-Public/wiki/Guide-Authoring)
+- [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks)
+  - [Context Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/Context-Hooks)
+  - [Control Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/Control-Hooks)
+  - [Text Matching](https://github.com/NuanKi/RimGuide-Public/wiki/Text-Matching)
+  - [Region Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/Region-Hooks)
 - [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides)
 - [Values and Conditions](https://github.com/NuanKi/RimGuide-Public/wiki/Values-and-Conditions)
 - [Def Collections and Resolvers](https://github.com/NuanKi/RimGuide-Public/wiki/Def-Collections-and-Resolvers)
-- [Custom Cards and Assets](https://github.com/NuanKi/RimGuide-Public/wiki/Custom-Cards-and-Assets)
+- [Assets](https://github.com/NuanKi/RimGuide-Public/wiki/Assets)
+- [Custom Cards](https://github.com/NuanKi/RimGuide-Public/wiki/Custom-Cards)
 - [Lifecycle and Troubleshooting](https://github.com/NuanKi/RimGuide-Public/wiki/Lifecycle-and-Troubleshooting)
-- [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+- [Complete API Reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)

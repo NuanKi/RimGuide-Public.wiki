@@ -40,4 +40,24 @@ GuideApi.RegisterDefSource("Example_Buildings", () => eligibleBuildings);
 
 After changing which Defs are eligible, call `GuideApi.InvalidateContent()`. See [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides) for the matching `folder-defs:Example_Buildings` article.
 
-[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+### Provide a label for one Def
+
+```csharp
+using RimGuide;
+using Verse;
+
+internal sealed class ExampleLabelResolver : IGuideDefResolver
+{
+    public bool TryGetLabel(Def def, out string? label)
+    {
+        label = def is ThingDef && def.defName == "Example_Solar"
+            ? "Example solar panel"
+            : null;
+        return label != null;
+    }
+}
+```
+
+Register with `GuideApi.RegisterDefResolver(new ExampleLabelResolver())`. Decline unrelated Defs so other resolvers and default labels still work.
+
+[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)

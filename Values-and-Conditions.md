@@ -64,4 +64,48 @@ GuideApi.Label(rect, "Active profile", "Profile", context);
 
 Call the label within the correct scope and give `Profile` a binding.
 
-[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+### Implement a provider and condition evaluator
+
+```csharp
+using RimGuide;
+
+internal sealed class ExampleProfileProvider : IGuideValueProvider
+{
+    public string Id => "example.mymod";
+
+    public bool TryGet(string name, GuideContext? context, out string value)
+    {
+        value = "";
+        if (name != "profile" || context == null ||
+            !context.Values.TryGetValue("profile", out var profile))
+            return false;
+        value = profile;
+        return true;
+    }
+
+    public bool TryGetCondition(string name, GuideContext? context, out bool value)
+    {
+        value = false;
+        if (name != "has-profile") return false;
+        value = TryGet("profile", context, out var profile) && profile.Length > 0;
+        return true;
+    }
+}
+
+internal sealed class ExampleTargetCondition : IGuideConditionEvaluator
+{
+    public string Id => "example.has-target";
+    public bool Evaluate(GuideContext? context) => context?.TryGetTarget(out _) == true;
+}
+```
+
+Register instances with `RegisterProvider` and `RegisterConditionEvaluator` respectively. Pass the profile via `GuideContext.WithValue`.
+
+```xml
+<If provider="example.mymod" name="has-profile">
+  <Value provider="example.mymod" name="profile" fallback="Unavailable" />
+</If>
+<If name="example.has-target">A target is available.</If>
+```
+
+[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)

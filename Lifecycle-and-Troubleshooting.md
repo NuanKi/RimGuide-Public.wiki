@@ -38,4 +38,22 @@ static void OnArticleNavigated(string article, string anchor, GuideContext? cont
 | An item catalog is stale | Call `InvalidateContent()` after changing the data that your collection supplies. |
 | The mod fails to load without RimGuide | Remove hard API references from the optional host assembly and conditionally load XML that uses RimGuide Def types. |
 
-[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/blob/main/docs/api-reference.md)
+### Register an observer
+
+```csharp
+using RimGuide;
+using Verse;
+
+internal sealed class ExampleGuideObserver : IGuideLifecycleHook
+{
+    public void OnArticleNavigated(string articleId, string anchor, GuideContext? context)
+    {
+        if (articleId.StartsWith("Example_"))
+            Log.Message($"Guide article: {articleId}");
+    }
+}
+```
+
+Register the instance with `GuideApi.RegisterLifecycleHook` and retain it so you can unregister the same instance later.
+
+[Back to Wiki Home](https://github.com/NuanKi/RimGuide-Public/wiki) · [Complete API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference)
