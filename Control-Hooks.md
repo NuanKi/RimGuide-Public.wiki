@@ -12,7 +12,7 @@ Use a control hook to assign a stable ID to a drawing method. Target a method sp
 
 ## Example
 
-This example assumes the fictional mod `example.mymod` declares `void DrawReset(Rect rect)` on `Example.Settings`. Adapt the type, method, and parameter names to the target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
+This example assumes the fictional mod `example.mymod` declares `void DrawReset(Rect rect)` on `Example.Settings`. See the [test fixture](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks#try-the-four-examples) or adapt the names to the actual target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
 
 ```xml
 <Defs>

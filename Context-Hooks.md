@@ -6,14 +6,14 @@ Use a context hook when the drawing method receives a subject you want to expose
 | --- | --- |
 | `method` | Required `Namespace.Type:Method`. |
 | `source` | Parameter name or zero-based index. Omit to use the instance. |
-| `target` | Member path from the source. Omit to use the source itself. |
+| `target` | Member path from the source. Omit to use the source itself. A missing member value also falls back to the source. |
 | `rect` | Optional Rect parameter to register as a clickable region. |
-| `offset` | Optional `x,y,width,height` subregion. |
+| `offset` | Optional `x,y,width,height` subregion. Supply positive width and height; context offsets use the dimensions as written. |
 | `control` | Binding ID for the optional region. |
 
 ## Example
 
-This example assumes the fictional mod `example.mymod` declares `void DrawRow(Rect rect, ThingDef building)` on `Example.Settings`. Adapt the type, method, and parameter names to the target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
+This example assumes the fictional mod `example.mymod` declares `void DrawRow(Rect rect, ThingDef building)` on `Example.Settings`. See the [test fixture](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks#try-the-four-examples) or adapt the names to the actual target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
 
 ```xml
 <Defs>

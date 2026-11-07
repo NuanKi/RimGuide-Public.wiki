@@ -14,131 +14,11 @@ For RimWorld 1.7 mod authors using `RimGuide.Api.dll`, namespace `RimGuide`. The
 
 ## Optional integration
 
-Use this approach if your mod should load and work without RimGuide. The host mod references RimWorld and Unity only. It discovers RimGuide by name after startup, when the settings control first draws. The bridge caches the exact signatures it needs and falls back to the same native button if RimGuide is missing, inactive, or incompatible.
-
-<!-- example: optional-bridge -->
-```csharp
-using System;
-using System.Reflection;
-using UnityEngine;
-using Verse;
-
-internal static class OptionalRimGuide
-{
-    private sealed record Api(MethodInfo BeginScope, MethodInfo Handle, MethodInfo DrawHint);
-    private static readonly Lazy<Api?> ApiMethods = new(FindApi);
-
-    private static Api? FindApi()
-    {
-        if (!ModsConfig.IsActive("nuanki.rimguide"))
-            return null;
-
-        return Resolve(GenTypes.GetTypeInAnyAssembly("RimGuide.GuideApi"),
-            GenTypes.GetTypeInAnyAssembly("RimGuide.GuideContext"));
-    }
-
-    // Keeping discovery separate also lets this contract be checked offline.
-    internal static bool Supports(Type? api, Type? context) => Resolve(api, context) != null;
-
-    private static Api? Resolve(Type? api, Type? context)
-    {
-        var version = api?.GetField("ApiVersion", BindingFlags.Public | BindingFlags.Static);
-        if (api == null || context == null || version is not { IsLiteral: true } ||
-            version.GetRawConstantValue() is not 1)
-            return null;
-
-        const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
-        MethodInfo? scope = api.GetMethod("BeginScope", flags, new[] { typeof(string), typeof(string) });
-        MethodInfo? handle = api.GetMethod("Handle", flags, new[] { typeof(Rect), typeof(string), context });
-        MethodInfo? hint = api.GetMethod("DrawHint", flags, new[] { typeof(Rect), typeof(string) });
-
-        return scope?.ReturnType == typeof(IDisposable) && handle?.ReturnType == typeof(bool) &&
-            hint?.ReturnType == typeof(void)
-            ? new Api(scope, handle, hint)
-            : null;
-    }
-
-    internal static bool DrawReset(Rect rect)
-    {
-        var api = ApiMethods.Value;
-        if (api == null)
-            return Widgets.ButtonText(rect, "Reset");
-
-        using var scope = (IDisposable?)api.BeginScope.Invoke(null, new object[] { "example.mymod", "Settings" });
-        bool owned = api.Handle.Invoke(null, new object?[] { rect, "Reset", null }) is true;
-        bool clicked = Widgets.ButtonText(rect, "Reset");
-        api.DrawHint.Invoke(null, new object[] { rect, "Reset" });
-        return clicked && !owned;
-    }
-}
-```
-
-Call `OptionalRimGuide.DrawReset(rect)` in your normal window drawing code and run the reset only if it returns `true`. The compatibility check covers discovery and signatures. The example lets errors during invocation surface for debugging. Keep RimGuide types out of the host mod's compiled signatures, fields, and initializers. Checking `GuideApi.Available` requires the API assembly to already be loadable.
-
-Put the guide below `1.7/Mods/RimGuide/Defs/Guide.xml`. Merge this pattern into your mod's existing `LoadFolders.xml`, preserving its other entries.
-
-<!-- example: conditional-folders -->
-```xml
-<loadFolders>
-  <v1.7>
-    <li>1.7</li>
-    <li IfModActive="nuanki.rimguide">1.7/Mods/RimGuide</li>
-  </v1.7>
-</loadFolders>
-```
-
-If RimGuide is a **required** dependency of your mod, you can instead declare `nuanki.rimguide` as a mod dependency and reference its `RimGuide.Api.dll` at build time with copy-local disabled. Keep RimGuide and its assemblies in the separate RimGuide installation in either setup. See the [license](https://github.com/NuanKi/RimGuide-Public/blob/main/LICENSE).
+Follow the [Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Quick-Start) for the optional bridge and conditional XML loading.
 
 ## Bind a control to an article
 
-The direct-reference equivalent of the optional bridge uses the same identifiers. Call this method during normal UI drawing and handle its return value as you would a native button.
-
-<!-- example: direct-control -->
-```csharp
-using RimGuide;
-using UnityEngine;
-
-internal static class SettingsHelp
-{
-    internal static bool DrawReset(Rect rect)
-    {
-        using var scope = GuideApi.BeginScope("example.mymod", "Settings");
-        return GuideApi.Button(rect, "Reset", "Reset");
-    }
-}
-```
-
-<!-- example: control-defs -->
-```xml
-<Defs>
-  <RimGuide.GuideArticleDef>
-    <defName>Example_ResetHelp</defName>
-    <label>Reset settings</label>
-    <targetPackages><li>example.mymod</li></targetPackages>
-    <body><![CDATA[# Reset settings
-
-## What changes
-
-Reset restores this mod's settings to their defaults.
-]]></body>
-  </RimGuide.GuideArticleDef>
-  <RimGuide.GuideBindingDef>
-    <defName>Example_ResetBinding</defName>
-    <targetPackage>example.mymod</targetPackage>
-    <surface>Settings</surface>
-    <control>Reset</control>
-    <article>Example_ResetHelp</article>
-    <anchor>what-changes</anchor>
-    <kind>Explicit</kind>
-    <priority>0</priority>
-  </RimGuide.GuideBindingDef>
-</Defs>
-```
-
-- The package ID matches without regard to case. Surface and control IDs must match exactly. Keep them stable and independent of translated labels.
-- The binding's article must be available in the target mod's scope. Multiple matches sort by binding kind (`Explicit`, `Semantic`, `Captured`), then higher priority, later source load order, and ordinal binding ID. Duplicate article-and-anchor destinations collapse. The first match opens.
-- Omit `anchor` to open at the start. The example heading produces `what-changes`. Set targetPackages on the book to scope its articles to a mod, or set it on an article to override the book targets.
-- An unmatched control continues to behave normally. For a custom widget, call `Handle` first, draw the widget on every normal UI pass, and call `DrawHint` afterward in the same scope. Gate the widget's action on `!owned`, or preserve its previous edited value if the help gesture owns input. Skipping the draw can make controls disappear during repaint.
+See [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings) for a complete example and the custom-widget drawing sequence.
 
 ## Context and dynamic articles
 
@@ -165,55 +45,7 @@ GuideContext(
 
 Object lookups return `false` if the reference is missing, collected, or of the wrong requested type. Keep long-lived objects alive in the owning mod or pass string snapshots when the data must survive. The `With…` methods carry forward values and other objects still alive at the time of the call.
 
-For example, pass `new GuideContext(values: new Dictionary<string, string> { ["profile"] = "Default" }, target: buildingDef)` as the last argument to a wrapper. A corresponding article can use this markup.
-
-<!-- example: context-markup -->
-```xml
-<Value name="profile" fallback="No profile selected" />
-<If name="has-target">
-  <Value name="label" fallback="Unnamed building" />
-  <Value name="description" fallback="Description unavailable" />
-</If>
-<Unless name="has-target">
-  Select a building to see its details.
-</Unless>
-```
-
-For a dynamic sidebar, register a named Def collection once. This example uses a building collection supplied by the host mod.
-
-<!-- example: dynamic-source -->
-```csharp
-using System;
-using System.Collections.Generic;
-using RimGuide;
-using Verse;
-
-internal static class BuildingGuide
-{
-    internal static void Register(Func<IEnumerable<Def>> currentBuildings) =>
-        GuideApi.RegisterDefSource("Example_Buildings", currentBuildings);
-
-    internal static void CatalogChanged() => GuideApi.InvalidateContent();
-}
-```
-
-<!-- example: dynamic-defs -->
-```xml
-<Defs>
-  <RimGuide.GuideArticleDef>
-    <defName>Example_BuildingHelp</defName>
-    <label>Buildings</label>
-    <targetPackages><li>example.mymod</li></targetPackages>
-    <tags><li>folder-defs:Example_Buildings</li></tags>
-    <body><![CDATA[# <Value name="label" fallback="Select a building" />
-
-<Value name="description" fallback="Choose a building in the sidebar." />
-]]></body>
-  </RimGuide.GuideArticleDef>
-</Defs>
-```
-
-Use the `folder-defs:` tag to populate the sidebar and the dynamic first heading to use the article as an item template. The selected Def becomes the context target. If a Def-specific article named `Example_BuildingHelp_<defName>` exists, the contextual open can resolve to that article instead. Call `InvalidateContent()` after changing the backing collection or live data. Keep the collection callback fast and bounded.
+See [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides) for the matching C# and XML examples.
 
 ## Opening guides and drawing controls
 

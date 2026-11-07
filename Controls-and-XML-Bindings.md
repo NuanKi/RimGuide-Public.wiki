@@ -51,7 +51,22 @@ Reset restores this mod's settings to their defaults.
 - The package ID matches without regard to case. Surface and control IDs must match exactly. Keep them stable and independent of translated labels.
 - The binding's article must be available in the target mod's scope. Multiple matches sort by binding kind (`Explicit`, `Semantic`, `Captured`), then higher priority, later source load order, and ordinal binding ID. Duplicate article-and-anchor destinations collapse. The first match opens.
 - Omit `anchor` to open at the start. The example heading produces `what-changes`. Set targetPackages on the book to scope its articles to a mod, or set it on an article to override the book targets.
-- An unmatched control continues to behave normally. For a custom widget, call `Handle` first, draw the widget on every normal UI pass, and call `DrawHint` afterward in the same scope. Gate the widget's action on `!owned`, or preserve its previous edited value if the help gesture owns input. Skipping the draw can make controls disappear during repaint.
+- An unmatched control continues to behave normally.
+
+### Custom widgets
+
+Use the wrappers for standard controls. If you draw your own control, keep its drawing code and call RimGuide around it:
+
+```csharp
+using var scope = GuideApi.BeginScope("example.mymod", "Settings");
+bool owned = GuideApi.Handle(rect, "Reset");
+bool clicked = DrawMyResetButton(rect); // Your existing drawing method.
+GuideApi.DrawHint(rect, "Reset");
+if (clicked && !owned)
+    ResetSettings();
+```
+
+Always draw the widget, even when `Handle` returns `true` on repaint. Gate its action, or keep the previous value for an editable control. For optional support, resolve `Handle(Rect, string, GuideContext)` and `DrawHint(Rect, string)` by reflection instead of referencing RimGuide from the host assembly.
 
 ### Open help directly
 

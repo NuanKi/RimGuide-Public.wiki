@@ -8,7 +8,7 @@ Use a region hook when you want a particular area of a drawn row to open help. T
 | `rect` | Rect argument name/index. Defaults to the first Rect argument. |
 | `offset` | `x,y,width,height` relative to that Rect. Zero or negative dimensions use the corresponding base dimension plus the supplied value minus the axis offset. |
 | `source` | Parameter name/index. Defaults to the instance. |
-| `package` | Comma-separated package member paths. First nonempty value wins. With no paths, the hook target package is used. |
+| `package` | Comma-separated package member paths. First nonempty value wins. If all paths are empty or unresolved, the hook target package is used. |
 | `control` | Fixed binding ID. |
 | `controlFrom` | Comma-separated paths tried when `control` is empty. |
 | `label` | Member path exposed as the explicit `label` value. |
@@ -17,7 +17,7 @@ Use a region hook when you want a particular area of a drawn row to open help. T
 
 ## Example
 
-This example assumes the fictional mod `example.mymod` declares `void DrawRow(Rect rect, ThingDef building)` on `Example.Settings`. Adapt the type, method, and parameter names to the target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
+This example assumes the fictional mod `example.mymod` declares `void DrawRow(Rect rect, ThingDef building)` on `Example.Settings`. See the [test fixture](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks#try-the-four-examples) or adapt the names to the actual target mod. Use this as a standalone XML file loaded when RimGuide and the target mod are active.
 
 ```xml
 <Defs>

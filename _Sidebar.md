@@ -1,6 +1,6 @@
 **[RimGuide Wiki](https://github.com/NuanKi/RimGuide-Public/wiki)**
 
-- [Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Quick-Start)
+- [Start here: Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Quick-Start)
 - [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings)
 - [Guide Authoring](https://github.com/NuanKi/RimGuide-Public/wiki/Guide-Authoring)
 - [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks)

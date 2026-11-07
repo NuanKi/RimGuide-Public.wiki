@@ -56,8 +56,12 @@ Use Markdown headings, lists, tables, links, emphasis, and code for ordinary pro
 | Link to an article, heading, or book | `[Settings](guide:Example_Intro#settings)`, `[Home](book:Example_Book)` |
 | Reuse text | `<Include fragment="Example_SharedTip" />` |
 | Notes and warnings | `<Note>…</Note>`, `<Tip>…</Tip>`, `<Warning>…</Warning>` |
+| Conditional package content | `<IfModActive package="example.mymod">…</IfModActive>` |
+| Def card | `<DefCard type="ThingDef" def="SolarGenerator" />` |
+| Collapsible section | `<Details title="More">…</Details>` |
+| Article button | `<Action label="Settings" link="guide:Example_Intro#settings" />` |
 | Context and conditions | See [Values and Conditions](https://github.com/NuanKi/RimGuide-Public/wiki/Values-and-Conditions). |
 | Dynamic item browser | See [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides). |
 | Textures, Def icons, and custom drawers | See [Assets](https://github.com/NuanKi/RimGuide-Public/wiki/Assets) and [Custom Cards](https://github.com/NuanKi/RimGuide-Public/wiki/Custom-Cards). |
 
-Preview the article and test its links, fallbacks, and dynamic pages with and without the target item selected.
+Open the **Example Mod** book. The landing page should show the shared tip. Click **Go to settings** and verify it jumps to the Settings heading.

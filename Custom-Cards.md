@@ -1,21 +1,6 @@
 # Custom Cards
 
-### Card drawers
-
-```csharp
-interface IGuideCardDrawer
-{
-    string TagName { get; }
-    float Measure(float width, IReadOnlyDictionary<string, string> attributes, GuideContext? context);
-    void Draw(Rect rect, IReadOnlyDictionary<string, string> attributes,
-        GuideContext? context, Action<string> navigate);
-}
-```
-
-For a registered custom block such as `<ExampleSolarCard />`, `Measure` supplies its height for the available width and `Draw` paints within the allocated rectangle. The renderer can cache measurement and skip offscreen drawing. Use the navigation callback for links such as `guide:Example_ResetHelp#what-changes`. Text painted directly by a custom drawer is outside the reader's built-in text search.
-
-- `void RegisterCardDrawer(IGuideCardDrawer drawer)` adds or replaces a drawer by case-insensitive tag name and invalidates content. Use a distinctive name that avoids built-in tags.
-- `bool UnregisterCardDrawer(string tagName)` removes the drawer and invalidates on success. `bool TryCardDrawer(string tagName, out IGuideCardDrawer drawer)` looks up a tag.
+Use a custom card when a guide needs its own drawing code. The drawer reports its height and paints inside the space RimGuide allocates.
 
 ### Example: a custom card
 
@@ -43,4 +28,4 @@ internal sealed class ExampleSolarCard : IGuideCardDrawer
 
 Register `new ExampleSolarCard()` with `GuideApi.RegisterCardDrawer` during initialization, then add `<ExampleSolarCard />` on its own line in the article body.
 
-[API reference](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference#card-drawers)
+Preview the article after registration. It should show **Solar output information**. The parser can still report an unknown-tag warning because registration adds a renderer, and the reader looks up the drawer by tag name. Text drawn directly in the card is outside the reader’s built-in article search. See [drawer signatures and registration](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference#card-drawers).

@@ -1,6 +1,6 @@
 # RimGuide API Wiki
 
-Write guides and add optional RimGuide support to a RimWorld 1.7 mod. These pages cover API version 1 and the guide XML supported by the runtime.
+Write guides and add optional RimGuide support to a RimWorld 1.7 mod. These pages cover API version 1 and the guide XML supported by the runtime. Start with the Quick Start for your first working example. Use the reference for exact signatures.
 
 - [Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Quick-Start)
 - [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings)
