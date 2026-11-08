@@ -62,8 +62,21 @@ Use Markdown headings, lists, tables, links, emphasis, and code for ordinary pro
 | Def card | `<DefCard type="ThingDef" def="SolarGenerator" />` |
 | Collapsible section | `<Details title="More">…</Details>` |
 | Article button | `<Action label="Settings" link="guide:Example_Intro#settings" />` |
+| Other Def views | `<DefLink type="ThingDef" def="Steel" />`, `<DefDescription type="ThingDef" def="Steel" />`, `<RecipeCard def="Make_StoneBlocksAny" />`, `<StatTable type="ThingDef" def="Steel" />` (also `<Stats … />`). |
+| Layout | Put content in `<Row>` or `<Column>`. For tabs, use `<Tabs>` containing `<Tab title="Overview">…</Tab>`. |
+| Input hint | `<Kbd key="Ctrl+Click" />`. |
 | Context and conditions | See [Values and Conditions](https://github.com/NuanKi/RimGuide-Public/wiki/Values-and-Conditions). |
 | Dynamic item browser | See [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides). |
 | Textures, Def icons, and custom drawers | See [Assets](https://github.com/NuanKi/RimGuide-Public/wiki/Assets) and [Custom Cards](https://github.com/NuanKi/RimGuide-Public/wiki/Custom-Cards). |
 
 Open the **Example Mod** book. The landing page should show the shared tip. Click **Go to settings** and verify it jumps to the Settings heading.
+
+## Parameterized stored text
+
+Set a fragment parameter named `button` with default `Apply`. Write `Click {{button}} to continue.` in the fragment body. Include the same fragment with another label:
+
+```xml
+<Fragment id="Example_SharedTip" param:button="Save" />
+```
+
+Use the ID of the fragment you edited. This is RimGuide markup inside an article body, where the parser accepts the `param:` prefix. Keep the markup inside the XML body’s CDATA section.

@@ -10,6 +10,8 @@ Studio has three distinct outputs:
 
 Saving does not edit the installed mod’s XML. A valid saved draft can be previewed in Developer Mode. If the draft has errors, the reader can keep the last valid preview. Turn off Developer Mode when testing the installed export so the draft cannot mask a problem.
 
+Studio writes new guide entries and bindings, including captured selectors. Editing an installed article or fragment in the draft can export an override for its body or title. To change an installed article’s navigation metadata, duplicate it under a new ID and adjust the copy. [XML hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks) and C# integrations are authored separately.
+
 ## Before exporting
 
 - In **Content**, check the book, landing page, article IDs, and bindings. Use **Validation** to inspect draft diagnostics.

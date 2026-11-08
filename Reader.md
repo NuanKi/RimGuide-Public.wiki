@@ -1,0 +1,14 @@
+# Read Guides in RimWorld
+
+Hold the help modifier and click a supported control to open its article. The default modifier is **Ctrl**. RimGuide settings let you choose **Alt** and control hints and pausing.
+
+To browse without a control, use **Options → Mod Settings → RimGuide → Open guide browser**. Choose a guide or **All guides** from the top dropdown. Expand a folder to see its entries. **Back** and **Forward** move through the reader’s navigation history.
+
+## Search and save
+
+- **Search guides** filters the sidebar in the current guide scope. Press **Ctrl+F** to focus it. **Tab** or **Shift+Tab** switches between search and the sidebar. Use **Up/Down** to move the highlight, and **Enter** to open the selected article or toggle a folder.
+- **Find in article** searches the open page. Use **Enter** or **Shift+Enter** in its field to jump between matches, or use its arrow buttons. This search includes resolved dynamic text. A phrase split across rendered text segments and text painted by a custom drawer may not be found.
+- **Save** on an article bookmarks it. Use **Saved** for bookmarks and **Recent** for recently opened pages.
+- **Alt+Left/Right** navigates back or forward. Some dynamic articles offer **Switch item** to change the item whose information the page displays.
+
+If no help opens, check that the guide or mod supplying the binding is active and that you are using the modifier selected in RimGuide settings. Mod authors can also check [Lifecycle and Troubleshooting](https://github.com/NuanKi/RimGuide-Public/wiki/Lifecycle-and-Troubleshooting#common-problems).

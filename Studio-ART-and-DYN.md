@@ -5,9 +5,13 @@
 | **ART** | One article. It can still display context passed by a control or a link. |
 | **DYN** | A folder with one entry per Def in a named collection. The entries can share one article template. |
 
+A [normal folder](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings#create-a-normal-folder) groups articles you assign to it. It can contain ART entries and DYN folders.
+
 ## Create a dynamic folder
 
 Choose **Content → + New article / folder… → Dynamic Def Folder Article**. Studio starts it with `ThingDef`. Use the article’s **Type** dropdown to choose a narrower game Def type or a registered custom source. That selection sets the `folder-defs:<name>` tag. Selecting **ART** switches off the dynamic folder.
+
+The quick list includes available types from this set: `ThingDef`, `RecipeDef`, `ResearchProjectDef`, `HediffDef`, `TraitDef`, `PawnKindDef`, `AbilityDef`, `GeneDef`, `XenotypeDef`, and `PreceptDef`. **DYN · Other Def type…** lists the game’s known Def database types. Custom source names appear separately.
 
 The starter body uses a dynamic first heading. Keep that pattern if you want the reader to resolve the item’s title and show its item switcher:
 
@@ -21,11 +25,15 @@ Use **Live preview → Test context** to choose two different Defs. Compare thei
 
 ## Use a custom DYN collection from the API
 
-**ASGS** registers `ASGS_Storage` from its own catalog of eligible storage buildings. That name refers to a collection of existing Defs, so the author doesn’t have to browse all `ThingDef` entries or define a new Def class.
+The [Example Mod catalog](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides#build-a-sidebar-from-your-own-catalog) registers `Example_Buildings` from a list the mod supplies. Call its registration method once with a callback returning two eligible building Defs. Then reopen **Type** and choose **DYN · Example_Buildings (Custom Def source)**. Preview both entries in **Test context**.
 
-With ASGS and RimGuide enabled, open the article’s **Type** dropdown and select **DYN · ASGS_Storage (Custom Def source)**. Choose a building in **Test context**. The exported article keeps the tag `folder-defs:ASGS_Storage`. ASGS supplies the actual collection at runtime.
+The export keeps `folder-defs:Example_Buildings`. The mod supplies the list at runtime. If the name is missing, check that the provider registered it. If the folder is empty, check the callback’s results. After changing the list, call `GuideApi.InvalidateContent()` and check the sidebar again.
 
-If the name is missing, check that the providing mod is active and has registered the source. If the name is listed but has no eligible entries, check the provider’s catalog. To supply your own list, see [Context and Dynamic Guides](https://github.com/NuanKi/RimGuide-Public/wiki/Context-and-Dynamic-Guides) for the registration example and when to call `InvalidateContent()`.
+A wildcard card such as `<DefCard type="Example_Buildings" def="*" />` displays the collection **inside** the article. The tag generates entries **in the sidebar**. You can use either or both.
+
+### Real-world example: ASGS
+
+ASGS registers `ASGS_Storage` using its own catalog of eligible storage buildings. Its guide uses that key for both a dynamic sidebar and a wildcard Def card. The key names a collection of existing Defs. This is an illustration of the same pattern, and the Example Mod walkthrough works with its own source.
 
 ## Customize one item
 

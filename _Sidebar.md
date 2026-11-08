@@ -6,6 +6,9 @@
 - [Entries and bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings)
 - [ART, DYN, and custom collections](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-ART-and-DYN)
 - [Save, validate, and export](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Save-and-Export)
+- [Studio editor reference](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Editor-Reference)
+- [Insert presets](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Insert-Presets)
+- [Reader controls](https://github.com/NuanKi/RimGuide-Public/wiki/Reader)
 
 ## Mod Integration
 

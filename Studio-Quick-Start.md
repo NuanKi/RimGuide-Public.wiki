@@ -33,3 +33,5 @@ Reset restores the mod's settings to their defaults.
 In **Metadata**, set **Documented mods (package IDs)** to `example.mymod`. Leave the type as **ART**. Use **Live preview** to check the page, then click **Save** or press **Ctrl+S**. Save stores the local draft.
 
 Next, [organize the guide and attach the article to a control](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings). When the draft is ready, [export and test the standalone pack](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Save-and-Export).
+
+For a list of what you can click in Studio, see the [Editor Reference](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Editor-Reference) and [Insert Presets](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Insert-Presets).

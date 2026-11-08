@@ -33,6 +33,8 @@ ExampleMod/
 
 Use your host mod’s package ID for bindings that target its controls. If your article markup explicitly names the standalone pack as the owner of an imported image, update that package reference to the host mod’s package ID and verify the image in-game. The host mod owns the embedded files.
 
+The standalone export’s `About.xml`, root `LoadFolders.xml`, and `RimGuide.export.json` belong to the export folder. Keep the host’s metadata and merge the conditional entry above.
+
 ## Connect it to the UI
 
 - **XML only:** The conditional folder is enough for articles to appear in the guide browser. Control help also needs a matching binding and a control supplied by a supported hook, a captured selector, or an integration.

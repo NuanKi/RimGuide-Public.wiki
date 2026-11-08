@@ -8,6 +8,12 @@ Write in-game help for RimWorld 1.7, build it in Studio, and ship it as a standa
 - [Entries and bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings)
 - [ART, DYN, and custom collections](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-ART-and-DYN)
 - [Save, validate, and export](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Save-and-Export)
+- [Studio editor reference](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Editor-Reference)
+- [Insert presets](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Insert-Presets)
+
+## Using RimGuide
+
+- [Reader controls, search, and bookmarks](https://github.com/NuanKi/RimGuide-Public/wiki/Reader)
 
 ## Mod Integration
 

@@ -1,5 +1,7 @@
 # Assets
 
+For the in-game picker and import controls, see the [Studio asset browser](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Editor-Reference#asset-browser).
+
 For a texture at `Textures/Guide/Solar.png`, use `Guide/Solar` as the logical path. Use a Def icon when the picture should follow the selected Def's icon.
 
 ```xml
