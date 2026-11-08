@@ -1,4 +1,6 @@
-# Guide Authoring
+# Guide XML and Markup
+
+For the in-game editor, start with [Studio Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Quick-Start). This page describes the XML files you can write by hand or inspect after exporting.
 
 Start with [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings) for a minimal working article. To organize a larger guide, add a book, categories, and reusable fragments. Article and fragment bodies can use CDATA for Markdown and guide markup.
 
