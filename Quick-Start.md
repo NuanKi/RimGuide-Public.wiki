@@ -4,7 +4,7 @@ Choose the approach that fits your mod:
 
 | Situation | Start here |
 | --- | --- |
-| You only want to write a guide | [Guide Authoring](https://github.com/NuanKi/RimGuide-Public/wiki/Guide-Authoring). No C# reference is needed. |
+| You only want to write a guide | [Studio Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Quick-Start) or [Guide XML and Markup](https://github.com/NuanKi/RimGuide-Public/wiki/Guide-Authoring). No C# reference is needed. |
 | You own the UI and want optional RimGuide support | Use the example below. |
 | Your mod already requires RimGuide | Use [the direct C# wrapper](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings). |
 | You want to attach help to another mod’s existing UI | See [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks). |
@@ -56,7 +56,7 @@ The bridge looks up two methods once. `BeginScope` identifies your mod and scree
 
 ## Load the guide only when RimGuide is active
 
-Put the example XML in `1.7/Mods/RimGuide/Defs/Guide.xml`. Merge this entry into the existing `v1.7` list in your mod’s `LoadFolders.xml`, keeping its normal folders.
+Put the example XML in `1.7/Mods/RimGuide/Defs/Guide.xml`. Merge this entry into the existing `v1.7` list in your mod’s `LoadFolders.xml`, keeping its normal folders. If you don’t have a load-folders file, see the [complete 1.7 example](https://github.com/NuanKi/RimGuide-Public/wiki/Ship-a-Guide-with-Your-Mod#embed-an-optional-guide).
 
 ```xml
 <li IfModActive="nuanki.rimguide">1.7/Mods/RimGuide</li>

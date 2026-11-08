@@ -43,6 +43,8 @@ The surface and control must match what the mod supplies, including case. A bind
 
 **If you want to pick a control in-game**, use Studio’s **Pick control…**, choose the mod, and select a supported control in its UI. In the picker dialog, choose your article or create a new one, then click **Save & preview in-game**. The dialog identifies an explicit API control when available. Other supported widgets may be captured by their drawing call site. Captured selectors can need repair if the target mod changes its UI.
 
-The picker saves for all matching instances of a call site. If it offers **Only when label is …**, enable it to narrow a captured binding to that label. A translated or changing label can affect such a match. **Open in RimGuide Studio** saves the binding and opens its article for editing.
+While the picker is active, hover a supported control and hold the configured help modifier while left-clicking, or press **F8** over the control. Hold the modifier and press **Tab** to cycle overlapping candidates. **Esc** cancels.
+
+Leave **Apply to all matching instances of this call site** checked to enable saving. If the picker offers **Only when label is …**, you can narrow a captured binding to that label. A translated or changing label can affect such a match. **Open in RimGuide Studio** saves the binding and opens its article for editing.
 
 To test, save the draft, reopen the target screen, and Ctrl-click the control. Check that it opens the right article and leaves the ordinary action untouched. Then click normally. If the control is not supported by the picker or the API, see [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks). Hook XML is authored separately from Studio.

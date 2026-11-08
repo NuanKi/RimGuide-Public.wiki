@@ -50,6 +50,7 @@ Reset restores this mod's settings to their defaults.
 
 - The package ID matches without regard to case. Surface and control IDs must match exactly. Keep them stable and independent of translated labels.
 - The binding's article must be available in the target mod's scope. Multiple matches sort by binding kind (`Explicit`, `Semantic`, `Captured`), then higher priority, later source load order, and ordinal binding ID. Duplicate article-and-anchor destinations collapse. The first match opens.
+- Set the documented package on the article or book if the guide should appear under another mod. A mismatched documented package can prevent the control from finding the article even if all three binding IDs are correct.
 - Omit `anchor` to open at the start. The example heading produces `what-changes`. Set targetPackages on the book to scope its articles to a mod, or set it on an article to override the book targets.
 - An unmatched control continues to behave normally.
 

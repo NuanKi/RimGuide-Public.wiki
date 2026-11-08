@@ -85,11 +85,11 @@ interface IGuideValueProvider
 
 Implement `TryGet` for named text. In `TryGetCondition`, the return value says whether the condition was recognized, and the output is its truth value. `TryGetFormatted` has a default implementation that calls `TryGet` and returns the raw text. When a format is supplied, the renderer first calls `TryGetFormatted` with invariant culture. If it declines, the renderer tries `TryGet` and applies its built-in formatter.
 
-For a provider registered as `example.mymod`, the XML names the provider and the values or conditions it handles.
+This XML uses the provider implemented in [Values and Conditions](https://github.com/NuanKi/RimGuide-Public/wiki/Values-and-Conditions#implement-a-provider-and-condition-evaluator).
 
 ```xml
-<If provider="example.mymod" name="has-output">
-  Current output: <Value provider="example.mymod" name="output" fallback="Unavailable" />
+<If provider="example.mymod" name="has-profile">
+  Active profile: <Value provider="example.mymod" name="profile" fallback="Unavailable" />
 </If>
 ```
 
