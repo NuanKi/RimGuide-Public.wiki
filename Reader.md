@@ -7,7 +7,7 @@ To browse without a control, use **Options → Mod Settings → RimGuide → Ope
 ## Search and save
 
 - **Search guides** filters the sidebar in the current guide scope. Press **Ctrl+F** to focus it. Use plain **Tab** to switch between search and the sidebar. Use **Up/Down** to move the highlight and **Enter** to open that row or toggle its folder. From the search field, Enter opens the first result if you haven’t highlighted one.
-- **Find in article** searches the open page. Use **Enter** or **Shift+Enter** in its field to jump between matches, or use its arrow buttons. This search includes resolved dynamic text. A phrase split across rendered text segments and text painted by a custom drawer may not be found.
+- **Find in article** searches the open page. Press **Ctrl+G** to open or focus it, or click **Find in article** at the bottom of the reader. Use **Enter** or **Shift+Enter** in its field to jump between matches, or use its arrow buttons. This search includes resolved dynamic text. A phrase split across rendered text segments and text painted by a custom drawer may not be found.
 - **Save** on an article bookmarks it. Use **Saved** for bookmarks and **Recent** for recently opened pages.
 - **Alt+Left/Right** navigates back or forward. Some dynamic articles offer **Switch item** to change the item whose information the page displays.
 
