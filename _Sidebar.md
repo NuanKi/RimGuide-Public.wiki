@@ -4,6 +4,7 @@
 
 - [Create your first help pack](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Quick-Start)
 - [Entries and bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings)
+- [Activate the in-game picker](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings#activate-the-in-game-picker)
 - [ART, DYN, and custom collections](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-ART-and-DYN)
 - [Save, validate, and export](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Save-and-Export)
 - [Studio editor reference](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Editor-Reference)

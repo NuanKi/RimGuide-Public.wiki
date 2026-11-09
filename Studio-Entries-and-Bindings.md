@@ -41,10 +41,12 @@ Studio generates IDs. The editor shows the ID of the selected entry. Copy that I
 
 The surface and control must match what the mod supplies, including case. A binding alone cannot make an arbitrary rectangle detectable. See [Controls and XML Bindings](https://github.com/NuanKi/RimGuide-Public/wiki/Controls-and-XML-Bindings) for the matching C# setup.
 
-**If you want to pick a control in-game**, use Studio’s **Pick control…**, choose the mod, and select a supported control in its UI. In the picker dialog, choose your article or create a new one, then click **Save & preview in-game**. The dialog identifies an explicit API control when available. Other supported widgets may be captured by their drawing call site. Captured selectors can need repair if the target mod changes its UI.
+### Activate the in-game picker
 
-While the picker is active, hover a supported control and hold the configured help modifier while left-clicking, or press **F8** over the control. Press **Ctrl+Tab** to cycle overlapping candidates even if you use Alt for help clicks. **Esc** cancels.
+1. Activate RimGuide, Harmony, and the target mod. Enable RimWorld's **Developer Mode** in Options.
+2. Open **Options → Mod Settings → RimGuide → Pick a control…** and choose the target mod. You can also choose **Pick a control…** in Studio. Studio saves your edits and closes before the picker starts. Choose a specific mod when possible to limit the scan.
+3. Return to the target UI. Look for the **RimGuide picker** overlay and hover a supported control. **Ctrl+left-click** or press **F8**. If **Use Alt instead of Ctrl for help** is enabled, use **Alt+left-click**. Press **Ctrl+Tab** to cycle overlapping candidates and **Esc** to cancel.
+4. In **Attach Help**, choose an eligible existing article or create a new one. A captured binding applies to matching instances of the drawing call site. **Only when label is…**, when offered, limits it to the displayed text. Translated or changing text can affect the match. Explicit controls use the stable ID exposed by the integration.
+5. Click **Save & preview in-game**. This saves the draft for developer preview. Return to the control and use the help click again to open its article. Confirm that an ordinary click still performs its normal action. **Open in RimGuide Studio** saves and opens the article for editing.
 
-Leave **Apply to all matching instances of this call site** checked to enable saving. If the picker offers **Only when label is …**, you can narrow a captured binding to that label. A translated or changing label can affect such a match. **Open in RimGuide Studio** saves the binding and opens its article for editing.
-
-To test, save the draft, reopen the target screen, and Ctrl-click the control. Check that it opens the right article and leaves the ordinary action untouched. Then click normally. If the control is not supported by the picker or the API, see [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks). Hook XML is authored separately from Studio.
+**Show help highlights** controls the visual cue for existing help. To attach new help, start the picker. If the overlay reports no supported control, check the selected mod, try another candidate, or see [XML Hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks). A UI update may require recapturing a drawing call site.

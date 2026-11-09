@@ -180,13 +180,13 @@ interface IGuideAssetSource
 }
 ```
 
-The record's positional properties describe an asset ID, display label, owner package, logical path, kind, optional Def identity, source, and loaded state. Supply stable IDs and metadata from `Enumerate()`. The authoring catalog stamps the source ID when it rebuilds. `TryLoad` receives the asset ID and should provide a texture on success or null on failure. The runtime can cache loaded textures and misses, so use stable assets and register before they are first requested.
+The record's positional properties describe an asset ID, display label, owner package, logical path, kind, optional Def identity, source, and loaded state. Supply stable IDs and metadata from `Enumerate()`. The authoring catalog stamps the source ID when it rebuilds. `TryLoad` receives the asset ID. Return true with a texture on success, or false on failure. RimGuide caches successful custom texture lookups and retries misses on later lookups.
 
 ```xml
 <Image package="example.mymod" path="Guide/Solar" source="example.mymod.assets" asset="solar" alt="Solar panel" />
 ```
 
-- `void RegisterAssetSource(IGuideAssetSource source)` adds a source by case-sensitive ID. A duplicate throws `InvalidOperationException`. Registration does not invalidate content or rebuild the catalog, and there is no public removal method.
+- `void RegisterAssetSource(IGuideAssetSource source)` adds a source by case-sensitive ID and invalidates rendered content so articles can resolve newly available images. A duplicate throws `InvalidOperationException`. Reopen the asset browser to see newly registered sources in its catalog.
 - `bool TryAssetSource(string id, out IGuideAssetSource source)` looks up an exact source ID.
 - `IReadOnlyCollection<IGuideAssetSource> AssetSources { get; }` exposes the live values collection. Avoid enumerating while sources are being registered.
 

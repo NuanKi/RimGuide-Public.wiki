@@ -8,7 +8,7 @@ Studio has three distinct outputs:
 | **Save** or **Ctrl+S** | Writes the local developer workspace under the game’s Config folder at `RimGuide/Drafts/workspace.json`. Studio also saves edits automatically. |
 | **Write standalone XML help pack** | Writes the installable mod folder to your chosen export destination. |
 
-Saving does not edit the installed mod’s XML. A valid saved draft can be previewed in Developer Mode. If the draft has errors, the reader can keep the last valid preview. Turn off Developer Mode when testing the installed export so the draft cannot mask a problem.
+Saving does not edit the installed mod’s XML. RimGuide loads and previews a valid saved draft when Developer Mode is active at startup or re-enabled. If the draft has errors, the reader can keep the last valid preview in the current session. Attach Help validates its new binding before writing it. Turn off Developer Mode when testing the installed export so the draft cannot mask a problem.
 
 Studio writes new guide entries and bindings, including captured selectors. Editing an installed article or fragment in the draft can export an override for its body or title. To change an installed article’s navigation metadata, duplicate it under a new ID and adjust the copy. [XML hooks](https://github.com/NuanKi/RimGuide-Public/wiki/XML-Hooks) and C# integrations are authored separately.
 

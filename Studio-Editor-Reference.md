@@ -2,6 +2,8 @@
 
 Open **Options → Mod Settings → RimGuide → Open author workspace** with Developer Mode enabled. Follow [Studio Quick Start](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Quick-Start) for a first pack.
 
+Use **Pick a control…** in RimGuide's mod settings or in Studio to [activate the picker](https://github.com/NuanKi/RimGuide-Public/wiki/Studio-Entries-and-Bindings#activate-the-in-game-picker). If a pack filter hides an entry, click **×** beside **Pack** to show all help packs. Article and book metadata also offer labeled selectors for the book and landing article IDs.
+
 ## Tabs and shared controls
 
 | Control | What it does |
