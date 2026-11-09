@@ -6,6 +6,7 @@ For RimWorld 1.7 mod authors using `RimGuide.Api.dll`, namespace `RimGuide`. The
 - [Bind a control to an article](#bind-a-control-to-an-article)
 - [Context and dynamic articles](#context-and-dynamic-articles)
 - [Opening guides and drawing controls](#opening-guides-and-drawing-controls)
+- [Open a setting from a guide](#open-a-setting-from-a-guide)
 - [Values, conditions, and read accessors](#values-conditions-and-read-accessors)
 - [Def collections and resolvers](#def-collections-and-resolvers)
 - [Custom cards and assets](#custom-cards-and-assets)
@@ -65,6 +66,42 @@ All members below are static on [`GuideApi`](https://github.com/NuanKi/RimGuide-
 | `void Checkbox(Rect rect, string label, ref bool value, string controlId, GuideContext? context = null)` | Updates the supplied value on ordinary input and restores it when help owns input. |
 | `long ContentRevision { get; }` | Current extension content revision, read atomically. |
 | `void InvalidateContent()` | Advances the revision so the renderer refreshes layout and Def caches on next use. It does not reload XML Defs or rebuild the asset catalog. |
+
+## Open a setting from a guide
+
+A mod can register a settings destination resolver for its own package ID. The Reader shows **Open setting** when the resolver returns an action. It calls the resolver while drawing, then runs the action only when the player clicks. Keep lookup fast and free of side effects. Use your mod's normal settings navigation in the action.
+
+```csharp
+using System;
+using RimGuide;
+using Verse;
+
+static void RegisterSettingsNavigation(Func<string, bool> hasItemSettings, Action<string> openItemSettings)
+{
+    GuideApi.RegisterDestinationResolver("example.mymod", request =>
+    {
+        if (request.ArticleId != "Example_ItemGuide" ||
+            request.Context?.TryGetTarget<ThingDef>(out var item) != true ||
+            !hasItemSettings(item!.defName))
+            return null;
+
+        string itemId = item.defName;
+        return () => openItemSettings(itemId);
+    });
+}
+```
+
+This example works when the player selects an item in a dynamic guide from the browser. `GuideDestinationRequest` contains `ArticleId`, `TargetPackage`, `Context`, and nullable `Origin`. `GuideControlOrigin` contains the clicked `Identity` and nullable `BindingId`. Use the origin to distinguish several settings that share a help article. For a captured widget, the control ID can be empty, so use its binding ID or the item context. Browser visits have no origin. Return null if the supplied information does not identify a destination.
+
+RimGuide looks up the clicked control's package, the current guide scope, or the article's sole target package, in that order. The chosen package must be a target of the current article. An unscoped browser visit with multiple targets leaves the action hidden. Changing the selected dynamic item clears the previous control origin. Back and Forward restore the origin for their respective visits. A regular visit from the sidebar or an article link does not carry the clicked control forward.
+
+- `RegisterDestinationResolver(string packageId, Func<GuideDestinationRequest, Action?> resolver)` registers or replaces the resolver for a case-insensitive package ID.
+- `UnregisterDestinationResolver(string packageId)` returns true when it removes a registration.
+- `TryGetDestinationResolver(string packageId, out Func<GuideDestinationRequest, Action?>? resolver)` looks up a registered resolver without running it.
+
+The example uses a direct API reference. For an optional integration, resolve the destination types and registration method in your reflection bridge. Check that RimGuide is active and that the method is present before registering. If it is missing, skip the registration and keep your normal settings UI available.
+
+**Example from Controlled Rituals.** Ideology and Anomaly resolve the selected ritual against their own settings catalog. The action opens the mod's settings, fills its search box with the ritual label, and brings the matching card into view. The resolver uses the ritual's identity to select the card even if two rituals have the same label. Search text and scrolling are handled by each mod's settings window.
 
 ## Values, conditions, and read accessors
 

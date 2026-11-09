@@ -4,6 +4,12 @@ Hold the help modifier and click a supported control to open its article. The de
 
 To browse without a control, use **Options → Mod Settings → RimGuide → Open guide browser**. You can assign **open guide browser** under **RimGuide** in RimWorld's keyboard settings. It has no default key. Choose a guide or **All guides** from the top dropdown. Expand a folder to see its entries. **Back** and **Forward** move through the reader’s navigation history.
 
+## Open a setting
+
+When an integration can identify a specific setting, **Open setting** appears near **Find in article**. It can be available from contextual help or when you select an item in the guide browser. In Controlled Rituals, selecting a ritual and choosing **Open setting** opens the mod's settings with that ritual in the search box.
+
+General help pages may omit the button. The mod integration decides which settings can be opened from each article. [Settings destination API](https://github.com/NuanKi/RimGuide-Public/wiki/API-Reference#open-a-setting-from-a-guide)
+
 ## Search and save
 
 - **Search guides** filters the sidebar in the current guide scope. Press **Ctrl+F** to focus it. Use plain **Tab** to switch between search and the sidebar. Use **Up/Down** to move the highlight and **Enter** to open that row or toggle its folder. From the search field, Enter opens the first result if you haven’t highlighted one.
